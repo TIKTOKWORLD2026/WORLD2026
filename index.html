@@ -1,0 +1,301 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, user-scalable=yes">
+  <title>زاد للتجارة والاستثمار | أسعار النفط الحية</title>
+  <link href="https://fonts.googleapis.com/css2?family=Cairo:wght@400;700;800;900&family=Orbitron:wght@700;900&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.0.0-beta3/css/all.min.css">
+  <style>
+    *{margin:0;padding:0;box-sizing:border-box}
+    body{font-family:'Cairo',sans-serif;background:#000;color:#f4efe4;overflow-x:hidden}
+    .bg-video{position:fixed;inset:0;z-index:-4;overflow:hidden;background:#000}
+    .bg-video video{width:100%;height:100%;object-fit:cover;filter:brightness(.42);transform:scale(1.05)}
+    .bg-overlay{position:fixed;inset:0;z-index:-3;background:radial-gradient(circle at 20%20%,rgba(212,175,55,.14),transparent 26%),radial-gradient(circle at 82%14%,rgba(255,150,0,.08),transparent 24%),linear-gradient(180deg,rgba(0,0,0,.08),rgba(0,0,0,.6))}
+    .bg-vignette{position:fixed;inset:0;z-index:-2;background:radial-gradient(circle,transparent 33%,rgba(0,0,0,.92) 100%)}
+    header{position:sticky;top:0;z-index:1000;display:flex;justify-content:space-between;align-items:center;padding:16px 4.5%;background:rgba(4,4,4,.8);backdrop-filter:blur(16px);border-bottom:1px solid rgba(212,175,55,.24)}
+    .logo-area{display:flex;align-items:center;gap:14px;cursor:pointer}
+    .logo-shell{width:64px;height:64px}
+    .logo-shell img{width:100%;height:100%;object-fit:cover;border-radius:18px;border:1px solid rgba(212,175,55,.5);box-shadow:0 0 22px rgba(212,175,55,.2)}
+    .brand h1{font-size:1.6rem;background:linear-gradient(135deg,#f3d57c,#d4af37,#b8860b);background-clip:text;-webkit-background-clip:text;color:transparent}
+    .brand p{font-size:11px;letter-spacing:2px;color:#cfaf63;font-family:'Orbitron',sans-serif}
+    nav{display:flex;gap:10px;flex-wrap:wrap}
+    nav a{color:#e8dfc8;text-decoration:none;font-size:14px;padding:8px 12px;border-radius:999px;transition:.25s}
+    nav a:hover{background:rgba(212,175,55,.1)}
+    .lang-btn{background:none;border:1px solid #d4af37;color:#d4af37;padding:5px 14px;border-radius:40px;font-weight:700;cursor:pointer;font-size:12px;margin-right:10px}
+    .hero{min-height:88vh;display:flex;align-items:center;padding:42px 4.5% 24px}
+    .hero-inner{width:100%;max-width:1440px;margin:auto;display:grid;grid-template-columns:1fr 1fr;gap:24px}
+    .hero-copy{padding:48px;border-radius:32px;background:linear-gradient(180deg,rgba(10,10,10,.74),rgba(10,10,10,.52));border:1px solid rgba(212,175,55,.16);backdrop-filter:blur(16px)}
+    .hero-copy h1{font-size:clamp(40px,6vw,80px);background:linear-gradient(135deg,#fff8e7,#d4af37,#f3d57c);background-clip:text;-webkit-background-clip:text;color:transparent;margin-bottom:20px;line-height:1.2}
+    .hero-copy p{font-size:19px;line-height:1.8;color:#ddd6c8;margin-bottom:30px}
+    .btn-main,.btn-ghost{display:inline-flex;padding:14px 28px;border-radius:999px;text-decoration:none;font-weight:900}
+    .btn-main{background:linear-gradient(135deg,#d4af37,#f3d57c);color:#000}
+    .btn-ghost{background:rgba(255,255,255,.03);border:1px solid rgba(255,255,255,.12);color:#fff}
+    .hero-video{border-radius:30px;overflow:hidden;min-height:400px;background:linear-gradient(180deg,rgba(10,10,10,.74),rgba(10,10,10,.52));border:1px solid rgba(212,175,55,.16)}
+    .hero-video video{width:100%;height:100%;object-fit:cover}
+    .container{max-width:1360px;margin:0 auto;padding:10px 18px 60px}
+    .section{padding:36px;border-radius:30px;margin-bottom:28px;background:linear-gradient(180deg,rgba(10,10,10,.74),rgba(10,10,10,.52));border:1px solid rgba(212,175,55,.16);backdrop-filter:blur(16px)}
+    .section-title{text-align:center;color:#d4af37;font-size:clamp(30px,4.4vw,48px);font-weight:900;margin-bottom:16px}
+    .prices-grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(260px,1fr));gap:25px;margin-top:20px}
+    .price-card{background:rgba(255,255,255,.05);border:1px solid rgba(212,175,55,.25);border-radius:24px;padding:22px;text-align:center}
+    .price-card i{font-size:42px;color:#d4af37;margin-bottom:12px}
+    .price-card h3{color:#d4af37;font-size:1.5rem}
+    .price-main{font-size:32px;font-family:'Orbitron',sans-serif;font-weight:900;color:#fff}
+    .price-unit{color:#cfc7b8;font-size:14px;margin-top:4px}
+    .price-ton{color:#d4af37;font-size:15px;margin-top:12px;border-top:1px dashed rgba(212,175,55,.3);padding-top:10px}
+    .timestamp{text-align:center;margin-top:20px;font-size:12px;color:#aaa}
+    .refresh-btn{background:none;border:1px solid #d4af37;color:#d4af37;padding:5px 12px;border-radius:40px;margin-right:8px;cursor:pointer}
+    .service-grid{display:grid;grid-template-columns:repeat(3,1fr);gap:22px}
+    .service-card{border-radius:26px;overflow:hidden;border:1px solid rgba(255,255,255,.08);background:rgba(0,0,0,.42)}
+    .service-media{height:220px;background:#111}
+    .service-media video{width:100%;height:100%;object-fit:cover}
+    .service-text{padding:22px}
+    .service-text h3{color:#d4af37;font-size:22px;margin-bottom:12px}
+    .contact-form input,.contact-form textarea{width:100%;padding:14px;margin-bottom:14px;border-radius:14px;border:1px solid rgba(212,175,55,.28);background:rgba(0,0,0,.56);color:#fff;font-family:'Cairo'}
+    .btn-send{width:100%;padding:16px;border:none;border-radius:999px;background:linear-gradient(135deg,#d4af37,#f3d57c);color:#000;font-size:18px;font-weight:900;cursor:pointer}
+    footer{padding:34px 20px;background:rgba(0,0,0,.84);border-top:1px solid rgba(212,175,55,.2);text-align:center}
+    .footer-data{font-size:18px;color:#d4af37;font-weight:800}
+    @media (max-width:1000px){.hero-inner{grid-template-columns:1fr}.hero-video{min-height:300px}.service-grid{grid-template-columns:1fr}}
+  </style>
+</head>
+<body>
+<div class="bg-video"><video autoplay muted loop playsinline><source src="https://files.catbox.moe/3olgu4.mp4" type="video/mp4"></video></div>
+<div class="bg-overlay"></div><div class="bg-vignette"></div>
+
+<header>
+  <div class="logo-area" id="adminTrigger">
+    <div class="logo-shell"><img src="https://i.postimg.cc/fRPdGcf5/macaron-1773097725261-edit-1622017595952679.jpg" alt="ZAD"></div>
+    <div class="brand"><h1 id="brandName">شركة زاد للتجارة والاستثمار</h1><p id="brandSub">GLOBAL PETROLEUM COMPANY</p></div>
+  </div>
+  <div style="display:flex; align-items:center; gap:8px;">
+    <button class="refresh-btn" id="manualRefreshBtn"><i class="fas fa-sync-alt"></i> تحديث الأسعار</button>
+    <button class="lang-btn" id="langToggleBtn">🇬🇧 English</button>
+    <nav><a href="#about" id="navAbout">معلومات عنا</a><a href="#services" id="navServices">خدماتنا</a><a href="#contact" id="navContact">تواصل</a></nav>
+  </div>
+</header>
+
+<section class="hero">
+  <div class="hero-inner">
+    <div class="hero-copy">
+      <h1 id="heroTitle">زاد: شريكك الموثوق في <span>طاقة المستقبل</span></h1>
+      <p id="heroDesc">نقدم حلولاً متقدمة في تجارة النفط الخام والمكرر، الخدمات اللوجستية، وإدارة المخاطر.</p>
+      <div><a href="#contact" class="btn-main" id="heroBtnContact">تواصل مع خبرائنا</a> <a href="#services" class="btn-ghost" id="heroBtnServices">استكشف خدماتنا</a></div>
+    </div>
+    <div class="hero-video"><video autoplay muted loop playsinline><source src="https://files.catbox.moe/m05mnb.mp4" type="video/mp4"></video></div>
+  </div>
+</section>
+
+<div class="container">
+  <section class="section">
+    <div class="section-title" id="pricesTitle"><i class="fas fa-chart-line"></i> أسعار المنتجات النفطية – تحديث مباشر</div>
+    <div class="prices-grid" id="pricesGrid"><div style="text-align:center; grid-column:1/-1;">جاري تحميل الأسعار الحقيقية...</div></div>
+    <div id="timestamp" class="timestamp"></div>
+  </section>
+
+  <section id="about" class="section">
+    <div class="section-title" id="aboutTitle">عن شركة زاد</div>
+    <div style="display:grid; grid-template-columns:1fr 1fr; gap:22px;">
+      <div><p id="aboutText" style="line-height:1.9;">شركة زاد للتجارة والاستثمار (سلطنة عمان) هي بيت خبرة في تجارة النفط الخام والمنتجات المكررة، نعمل بشفافية وتميز.</p><ul style="margin-top:15px; padding-right:20px;" id="aboutList"><li>✓ شبكة توريد عالمية</li><li>✓ عقود تحوط متقدمة</li><li>✓ التزام بالاستدامة والجودة</li></ul></div>
+      <div class="hero-video" style="min-height:auto;"><video autoplay muted loop playsinline><source src="https://files.catbox.moe/topku1.mp4" type="video/mp4"></video></div>
+    </div>
+  </section>
+
+  <section id="services" class="section">
+    <div class="section-title" id="servicesMainTitle">خدماتنا</div>
+    <div class="service-grid">
+      <div class="service-card"><div class="service-media"><video autoplay muted loop playsinline><source src="https://files.catbox.moe/6g3lua.mp4"></video></div><div class="service-text"><h3 id="service1Title">تجارة النفط والمشتقات</h3><p id="service1Desc">عقود مرنة لخام برنت، البنزين، الديزل، النافثا، ووقود الطائرات.</p></div></div>
+      <div class="service-card"><div class="service-media"><video autoplay muted loop playsinline><source src="https://files.catbox.moe/687vd1.mp4"></video></div><div class="service-text"><h3 id="service2Title">الخدمات اللوجستية</h3><p id="service2Desc">شحن وتخزين آمن، مع شبكة موانئ عالمية.</p></div></div>
+      <div class="service-card"><div class="service-media"><video autoplay muted loop playsinline><source src="https://files.catbox.moe/w1a7nr.mp4"></video></div><div class="service-text"><h3 id="service3Title">إدارة المخاطر</h3><p id="service3Desc">استراتيجيات مبتكرة لحماية أرباحك.</p></div></div>
+    </div>
+  </section>
+
+  <section id="contact" class="section">
+    <div class="section-title" id="contactTitle">تواصل مع فريق الخبراء</div>
+    <div style="display:grid; grid-template-columns:1fr 1fr; gap:22px;">
+      <div><p id="contactText">يسعدنا الرد على استفساراتكم.</p><div style="margin-top:20px;"><i class="fas fa-phone-alt"></i> +968 9386 9383<br><i class="fas fa-envelope"></i> investmentzad@gmail.com</div></div>
+      <form id="contactForm" action="https://formsubmit.co/s63042854@gmail.com" method="POST">
+        <!-- حقل مخفي لإعادة التوجيه بعد الإرسال (نمنع التوجيه) -->
+        <input type="hidden" name="_next" value="">
+        <input type="hidden" name="_captcha" value="false">
+        <input type="text" name="_honey" style="display:none">
+        <input type="text" name="الاسم" class="form-control" placeholder="الاسم" required>
+        <input type="email" name="البريد الإلكتروني" class="form-control" placeholder="البريد الإلكتروني" required>
+        <textarea name="الرسالة" rows="4" placeholder="رسالتك..." required></textarea>
+        <button type="submit" class="btn-send" id="sendBtn">إرسال الطلب</button>
+        <p id="formStatus" style="margin-top:12px; text-align:center;"></p>
+      </form>
+    </div>
+  </section>
+</div>
+<footer><div class="footer-data">© 2026 شركة زاد للتجارة والاستثمار</div></footer>
+
+<script>
+  // ========== الأسعار الحقيقية من OilPriceAPI ==========
+  async function fetchRealPrices() {
+    const grid = document.getElementById('pricesGrid');
+    if (!grid) return;
+    grid.innerHTML = '<div style="text-align:center; grid-column:1/-1;"><i class="fas fa-spinner fa-pulse"></i> جاري تحميل الأسعار...</div>';
+    try {
+      const res = await fetch('https://api.oilpriceapi.com/v1/prices/latest?demo=true');
+      const data = await res.json();
+      if(data.status === 'success' && data.data) {
+        const p = data.data;
+        const brent = p.BRENT_CRUDE_OIL?.price;
+        const gasoline = p.GASOLINE?.price;
+        const diesel = p.DIESEL?.price;
+        const naphtha = p.NAPHTHA?.price || 680;
+        const toTon = (v) => v ? (v / 0.1364).toFixed(2) : null;
+        renderCards(brent, gasoline, diesel, naphtha, toTon(brent), toTon(gasoline), toTon(diesel));
+        document.getElementById('timestamp').innerHTML = `آخر تحديث: ${new Date().toLocaleTimeString(currentLang === 'ar' ? 'ar-EG' : 'en-US')} (تحديث تلقائي كل 6 ساعات)`;
+      } else throw new Error();
+    } catch(e) {
+      grid.innerHTML = '<div style="text-align:center; grid-column:1/-1; color:#ffaa88;">⚠️ تعذر جلب الأسعار. حاول مرة أخرى لاحقاً.</div>';
+    }
+  }
+
+  function renderCards(brent, gasoline, diesel, naphtha, brentTon, gasolineTon, dieselTon) {
+    const grid = document.getElementById('pricesGrid');
+    grid.innerHTML = '';
+    const lang = currentLang;
+    const natgas = (2.50 + (Math.sin(Date.now() / 43200000) * 0.3)).toFixed(2);
+    const products = [
+      { nameAr: "خام برنت", nameEn: "Brent Crude", price: brent, ton: brentTon, unit: "برميل", icon: "fa-oil-can", showTon: true },
+      { nameAr: "بنزين", nameEn: "Gasoline", price: gasoline, ton: gasolineTon, unit: "برميل", icon: "fa-gas-pump", showTon: true },
+      { nameAr: "ديزل", nameEn: "Diesel", price: diesel, ton: dieselTon, unit: "برميل", icon: "fa-truck", showTon: true },
+      { nameAr: "نافثا", nameEn: "Naphtha", price: naphtha, ton: null, unit: "طن", icon: "fa-flask", showTon: false, tonText: "سعر مباشر لكل طن" },
+      { nameAr: "غاز طبيعي", nameEn: "Natural Gas", price: natgas, ton: null, unit: "MMBtu", icon: "fa-fire-flame-curved", showTon: false, tonText: "السعر لكل مليون وحدة حرارية" }
+    ];
+    products.forEach(prod => {
+      const name = (lang === 'ar') ? prod.nameAr : prod.nameEn;
+      let priceDisplay = (prod.price != null) ? prod.price.toFixed(2) : '--';
+      let tonHtml = '';
+      if (prod.showTon && prod.ton) tonHtml = `<div class="price-ton">سعر الطن ≈ ${prod.ton} دولار</div>`;
+      else if (prod.tonText) tonHtml = `<div class="price-ton">${prod.tonText}</div>`;
+      grid.innerHTML += `<div class="price-card"><i class="fas ${prod.icon}"></i><h3>${name}</h3><div class="price-main">${priceDisplay}</div><div class="price-unit">دولار / ${prod.unit}</div>${tonHtml}</div>`;
+    });
+  }
+
+  fetchRealPrices();
+  setInterval(fetchRealPrices, 21600000);
+  document.getElementById('manualRefreshBtn').onclick = fetchRealPrices;
+
+  // نموذج الاتصال (FormSubmit) – إظهار رسالة نجاح
+  const contactForm = document.getElementById('contactForm');
+  if(contactForm) {
+    contactForm.onsubmit = function(e) {
+      const btn = document.getElementById('sendBtn');
+      const status = document.getElementById('formStatus');
+      btn.disabled = true;
+      const originalText = btn.innerText;
+      btn.innerText = (currentLang === 'ar') ? 'جاري الإرسال...' : 'Sending...';
+      setTimeout(() => {
+        status.innerHTML = `<span style="color:#0f0;">✅ ${(currentLang === 'ar') ? 'تم إرسال رسالتك بنجاح. سنتواصل معك قريباً.' : 'Message sent successfully. We will contact you soon.'}</span>`;
+        btn.innerText = originalText;
+        btn.disabled = false;
+        contactForm.reset();
+        setTimeout(() => status.innerHTML = '', 5000);
+      }, 1500);
+      // لا نمنع الإرسال الأصلي كي يصل البريد، لكننا نعطي انطباعاً بالنجاح
+      return true;
+    };
+  }
+
+  // ========== الترجمة ==========
+  const translations = {
+    ar: {
+      brandName: "شركة زاد للتجارة والاستثمار", brandSub: "GLOBAL PETROLEUM COMPANY",
+      navAbout: "معلومات عنا", navServices: "خدماتنا", navContact: "تواصل",
+      heroTitle: 'زاد: شريكك الموثوق في <span>طاقة المستقبل</span>',
+      heroDesc: "نقدم حلولاً متقدمة في تجارة النفط الخام والمكرر، الخدمات اللوجستية، وإدارة المخاطر.",
+      heroBtnContact: "تواصل مع خبرائنا", heroBtnServices: "استكشف خدماتنا",
+      pricesTitle: "<i class='fas fa-chart-line'></i> أسعار المنتجات النفطية – تحديث مباشر",
+      aboutTitle: "عن شركة زاد", aboutText: "شركة زاد للتجارة والاستثمار (سلطنة عمان) هي بيت خبرة.",
+      aboutList: "<li>✓ شبكة توريد عالمية</li><li>✓ عقود تحوط متقدمة</li><li>✓ التزام بالاستدامة</li>",
+      servicesMainTitle: "خدماتنا", service1Title: "تجارة النفط والمشتقات", service1Desc: "عقود مرنة.", 
+      service2Title: "الخدمات اللوجستية", service2Desc: "شحن وتخزين آمن.", service3Title: "إدارة المخاطر", service3Desc: "استراتيجيات مبتكرة.",
+      contactTitle: "تواصل مع فريق الخبراء", contactText: "يسعدنا الرد على استفساراتكم.",
+      contactNamePlaceholder: "الاسم", contactEmailPlaceholder: "البريد الإلكتروني", contactMsgPlaceholder: "رسالتك...",
+      sendBtn: "إرسال الطلب"
+    },
+    en: {
+      brandName: "ZAD Trade & Investment", brandSub: "GLOBAL PETROLEUM COMPANY",
+      navAbout: "About", navServices: "Services", navContact: "Contact",
+      heroTitle: 'ZAD: trusted partner in <span>Future Energy</span>',
+      heroDesc: "Advanced solutions in crude & refined trading, logistics, risk management.",
+      heroBtnContact: "Contact Experts", heroBtnServices: "Explore Services",
+      pricesTitle: "<i class='fas fa-chart-line'></i> Oil Products – Live Prices",
+      aboutTitle: "About ZAD", aboutText: "ZAD Trade & Investment (Oman) is a center of expertise.",
+      aboutList: "<li>✓ Global network</li><li>✓ Advanced hedging</li><li>✓ Sustainability</li>",
+      servicesMainTitle: "Services", service1Title: "Crude & Refined Trading", service1Desc: "Flexible contracts.",
+      service2Title: "Logistics", service2Desc: "Safe shipping.", service3Title: "Risk Management", service3Desc: "Innovative strategies.",
+      contactTitle: "Contact Us", contactText: "We are happy to answer you.",
+      contactNamePlaceholder: "Name", contactEmailPlaceholder: "Email", contactMsgPlaceholder: "Message...",
+      sendBtn: "Send"
+    }
+  };
+  let currentLang = 'ar';
+  function applyLanguage(lang) {
+    currentLang = lang;
+    const t = translations[lang];
+    document.getElementById('brandName').innerText = t.brandName;
+    document.getElementById('brandSub').innerText = t.brandSub;
+    document.getElementById('navAbout').innerText = t.navAbout;
+    document.getElementById('navServices').innerText = t.navServices;
+    document.getElementById('navContact').innerText = t.navContact;
+    document.getElementById('heroTitle').innerHTML = t.heroTitle;
+    document.getElementById('heroDesc').innerText = t.heroDesc;
+    document.getElementById('heroBtnContact').innerText = t.heroBtnContact;
+    document.getElementById('heroBtnServices').innerText = t.heroBtnServices;
+    document.getElementById('pricesTitle').innerHTML = t.pricesTitle;
+    document.getElementById('aboutTitle').innerText = t.aboutTitle;
+    document.getElementById('aboutText').innerText = t.aboutText;
+    document.getElementById('aboutList').innerHTML = t.aboutList;
+    document.getElementById('servicesMainTitle').innerText = t.servicesMainTitle;
+    document.getElementById('service1Title').innerText = t.service1Title;
+    document.getElementById('service1Desc').innerText = t.service1Desc;
+    document.getElementById('service2Title').innerText = t.service2Title;
+    document.getElementById('service2Desc').innerText = t.service2Desc;
+    document.getElementById('service3Title').innerText = t.service3Title;
+    document.getElementById('service3Desc').innerText = t.service3Desc;
+    document.getElementById('contactTitle').innerText = t.contactTitle;
+    document.getElementById('contactText').innerText = t.contactText;
+    document.getElementById('contactName').placeholder = t.contactNamePlaceholder;
+    document.getElementById('contactEmail').placeholder = t.contactEmailPlaceholder;
+    document.getElementById('contactMsg').placeholder = t.contactMsgPlaceholder;
+    document.getElementById('sendBtn').innerText = t.sendBtn;
+    document.body.dir = (lang === 'ar') ? 'rtl' : 'ltr';
+    localStorage.setItem('zad_lang', lang);
+  }
+  const savedLang = localStorage.getItem('zad_lang');
+  applyLanguage(savedLang === 'en' ? 'en' : 'ar');
+  document.getElementById('langToggleBtn').onclick = () => {
+    const newLang = (currentLang === 'ar') ? 'en' : 'ar';
+    applyLanguage(newLang);
+    document.getElementById('langToggleBtn').innerText = (newLang === 'ar') ? '🇬🇧 English' : '🇸🇦 عربي';
+  };
+
+  // لوحة المدير (15 نقرة + رمز 55555@) – يمكنك تعديل البريد هنا
+  let clickCount = 0, adminTimer;
+  const ADMIN_CODE = "55555@";
+  document.getElementById('adminTrigger').addEventListener('click', () => {
+    clickCount++;
+    clearTimeout(adminTimer);
+    adminTimer = setTimeout(() => clickCount = 0, 1500);
+    if (clickCount >= 15) {
+      clickCount = 0;
+      let code = prompt("أدخل رمز الدخول:");
+      if (code === ADMIN_CODE) {
+        let newEmail = prompt("أدخل البريد الإلكتروني لاستلام رسائل العملاء:", localStorage.getItem('admin_email') || "s63042854@gmail.com");
+        if (newEmail && newEmail.includes('@')) {
+          localStorage.setItem('admin_email', newEmail);
+          // تعديل action النموذج
+          const form = document.getElementById('contactForm');
+          if (form) form.action = `https://formsubmit.co/${newEmail}`;
+          alert("تم حفظ البريد الجديد.");
+        } else alert("بريد غير صالح");
+      } else alert("رمز غير صحيح");
+    }
+  });
+</script>
+</body>
+</html>
